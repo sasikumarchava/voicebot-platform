@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Environment / secrets
+.env
+.env.local
+.env.production
+*.env
+
+# Frontend build output (Railway builds this during deploy)
+frontend/dist/
+frontend/node_modules/
+
+# Backend data (JSON storage — keep local, don't commit customer data)
+backend/storage/data/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
