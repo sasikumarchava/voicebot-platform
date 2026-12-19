@@ -1,20 +1,8 @@
 [build]
-builder = "nixpacks"
-
-[build.nixpacksPlan.phases.setup]
-nixPkgs = ["nodejs_20", "python312"]
-
-[build.nixpacksPlan.phases.install]
-cmds = [
-  "cd frontend && npm install",
-  "pip install -r backend/requirements.txt"
-]
-
-[build.nixpacksPlan.phases.build]
-cmds = ["cd frontend && npm run build"]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
 
 [deploy]
-startCommand = "cd backend && python main.py"
 healthcheckPath = "/health"
 healthcheckTimeout = 30
 restartPolicyType = "ON_FAILURE"
